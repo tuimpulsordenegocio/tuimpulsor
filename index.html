@@ -11,18 +11,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, but sober: a studio small businesses can trust with their name
-   IDEA the high street at blue hour: the shops have closed, the phone is still answering customers
-   PICTURE white shopfronts with lit windows under an ultramarine sky, a phone with a mini site and an assistant replying
-   COLOUR ultramarine fields edge to edge, pure white ground, blue-black ink, one vermilion accent; lamp yellow only inside the picture
-   TYPE Archivo expanded 800 for signs and titles + Figtree text
-   LAYOUT nav, white title across the top on the ultramarine field, scene full-bleed beneath; phone: title, scene, buttons */
+   IDEA the three things I make, shown finished, each for a different kind of business
+   PICTURE three product windows on the blue field: a dental clinic's site, a restaurant's assistant taking a booking, an accountancy's reviews
+   COLOUR ultramarine fields edge to edge, pure white ground, blue-black ink, one vermilion accent; yellow only on review stars
+   TYPE Archivo expanded 800 for titles + Figtree text
+   LAYOUT nav, white title across the top on the ultramarine field, the three windows in a row beneath; phone: title, buttons, windows stacked */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#070a1c);--ink:light-dark(#0b0e24,#eef0fb);--mut:light-dark(#4a4f6a,#b5b9d6);
---sky1:light-dark(#1a2fd0,#1424b0);--sky2:light-dark(#3d55f2,#2a3cd8);--sun:#f4f6ff;
---cal:light-dark(#ffffff,#dfe3f6);--calsh:light-dark(#cfd6f7,#aab2d8);--teja:light-dark(#0b1048,#070b34);--teja2:light-dark(#1b2380,#131a5e);
---zoc:#f6b93b;--pl:light-dark(#c5cdf8,#5a64a8);--sand:light-dark(#101762,#0b1045);--kerb:light-dark(#3a4be0,#2a37b0);--far:light-dark(#2f45e6,#1f2fc4);
---glass:#ffd36b;--co:light-dark(#1a2fd0,#93a2ff);--co-f:light-dark(#1a2fd0,#1424b0);--mag:light-dark(#d9300f,#ff7a5c);--acc:#d9300f;--foc:var(--co);
---pan:light-dark(#f0f2fd,#0f1430);--line:light-dark(#d5daf5,#262d5c);--dev:#0a0d24;--scr:light-dark(#ffffff,#1b2046)}
+--sky1:light-dark(#1a2fd0,#1424b0);--deep:light-dark(#0d1670,#04061a);--zoc:#f6b93b;
+--co:light-dark(#1a2fd0,#93a2ff);--co-f:light-dark(#1a2fd0,#1424b0);--mag:light-dark(#d9300f,#ff7a5c);--acc:#d9300f;--foc:var(--co);
+--pan:light-dark(#f0f2fd,#0f1430);--line:light-dark(#d5daf5,#262d5c);--scr:light-dark(#ffffff,#1b2046)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -50,19 +48,45 @@ nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
 nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .nav .btn{min-height:44px;padding:0 18px}
 /* hero */
-.hero{background:var(--sky1);color:#fff;--foc:#fff;padding-bottom:0}
+.hero{background:var(--sky1);color:#fff;--foc:#fff}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.hero h1{grid-column:1/-1;max-width:none}
 .lead{font-size:18px;max-width:34em;margin-top:18px}
+.hero .lead{margin-top:0}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-weight:600;font-size:16px}
 .facts li{display:flex;gap:10px;align-items:baseline}
 .facts li[hidden]{display:none}
 .facts li::before{content:"";flex:none;width:12px;height:12px;background:#fff;transform:rotate(45deg) translateY(-1px)}
-.fig{position:relative;height:clamp(340px,40vw,480px);margin-top:28px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.scene text{font-family:Archivo,Figtree,sans-serif;font-stretch:115%}
-.bub{opacity:0;transform:translateY(12px);animation:pop .5s ease-out forwards}
-.bub.b1{animation-delay:.5s}.bub.b2{animation-delay:1.4s}
+/* showcase: one finished example of each product, for three different businesses */
+.show{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;max-width:1240px;margin:44px auto 0}
+.mock{margin:0;display:flex;flex-direction:column;gap:10px}
+.mock figcaption{font-family:Archivo,Figtree,sans-serif;font-stretch:115%;font-weight:800;font-size:17px}
+.win{flex:1;background:var(--scr);color:var(--ink);border-radius:16px;box-shadow:10px 10px 0 var(--deep);padding:18px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.4}
+.win p{margin:0}
+.chrome{display:flex;align-items:center;gap:6px;margin:-18px -18px 0;padding:10px 14px;background:var(--pan);border-radius:16px 16px 0 0;border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.chrome span{flex:1;height:14px;margin-left:8px;border-radius:7px;background:var(--scr)}
+.site-top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:13px;color:var(--mut)}
+.site-top b{margin-right:auto;font-size:15px;color:var(--ink)}
+.site-h{font-family:Archivo,Figtree,sans-serif;font-stretch:115%;font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.02em}
+.pill{align-self:flex-start;background:var(--acc);color:#fff;font-weight:700;border-radius:999px;padding:8px 16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px}
+.chat-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.chat-top span,.cnt{color:var(--mut);font-size:13px}
+.msg{max-width:88%;padding:9px 13px;border-radius:16px}
+.msg.q{align-self:flex-end;background:var(--pan);border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:var(--co-f);color:#fff;border-bottom-left-radius:4px}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.score strong{font-family:Archivo,Figtree,sans-serif;font-stretch:115%;font-size:40px;line-height:1}
+.stars{color:var(--zoc);letter-spacing:1px;white-space:nowrap}
+.review{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
+.reply{margin-left:16px;border-left:3px solid var(--co);padding:2px 0 2px 12px;display:grid;gap:2px}
+.eg{max-width:1240px;margin:28px auto 0;font-size:14px;opacity:.85}
+@media(max-width:760px){.show{grid-template-columns:minmax(0,1fr);gap:22px}}
+.bub{opacity:0;transform:translateY(8px);animation:pop .45s ease-out forwards}
+.bub.b1{animation-delay:.7s}.bub.b2{animation-delay:1.6s}
 @keyframes pop{to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.bub{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
 /* services */
@@ -128,8 +152,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 <main id="inicio">
 <section class="band hero" aria-labelledby="t">
   <div class="in">
+    <h1 id="t">Webs, asistentes de IA e Impulsor de negocios para toda España</h1>
     <div>
-      <h1 id="t">Webs, asistentes de IA e Impulsor de negocios para toda España</h1>
       <p class="lead">Soy Alejandro Gutiérrez, desarrollador independiente en Dos Hermanas (Sevilla). Hago páginas web rápidas, asistentes que atienden a tus clientes a cualquier hora y, con el Impulsor de negocios, te ayudo a conseguir más clientes desde Google. Empieza con una maqueta gratis de tu web, sin compromiso.</p>
       <div class="ctas"><a class="btn p" href="#contacto">Pide tu maqueta gratis</a><a class="btn s" href="#servicios">Ver servicios</a></div>
     </div>
@@ -139,9 +163,39 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
       <li>Pensada para el móvil y para Google</li>
     </ul>
   </div>
-  <div class="fig" role="img" aria-label="Calle comercial al anochecer con una panadería, una clínica y una ferretería. En primer plano, un móvil con la web de la panadería y un asistente que responde a un cliente: ¿Abrís el domingo? Sí, de 8:00 a 14:00.">
-    <svg class="scene" id="scene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="show" role="img" aria-label="Tres ejemplos. La web de una clínica dental con un botón para pedir cita. Un asistente que reserva mesa en un restaurante a las 23:47. La ficha de reseñas de una asesoría, con nota 4,9 y una respuesta del negocio.">
+    <figure class="mock">
+      <figcaption>Página web</figcaption>
+      <div class="win">
+        <div class="chrome"><i></i><i></i><i></i><span></span></div>
+        <div class="site-top"><b>Tu clínica dental</b><span>Tratamientos</span><span>Equipo</span></div>
+        <p class="site-h">Tu dentista en el barrio, sin esperas</p>
+        <p>Implantes, ortodoncia y limpiezas. De lunes a viernes, de 9:00 a 20:00.</p>
+        <span class="pill">Pedir cita</span>
+        <div class="tags"><span>Implantes</span><span>Ortodoncia</span><span>Urgencias</span></div>
+      </div>
+    </figure>
+    <figure class="mock">
+      <figcaption>Asistente de IA</figcaption>
+      <div class="win">
+        <div class="chat-top"><b>Tu restaurante</b><span>Asistente · 23:47</span></div>
+        <p class="msg q">¿Tenéis mesa para 4 el sábado?</p>
+        <p class="msg a">Sí, a las 21:00 o a las 21:30. ¿Te la reservo?</p>
+        <p class="msg q bub b1">A las 21:30, a nombre de Marta.</p>
+        <p class="msg a bub b2">Hecho: mesa para 4, el sábado a las 21:30.</p>
+      </div>
+    </figure>
+    <figure class="mock">
+      <figcaption>Impulsor de negocios</figcaption>
+      <div class="win">
+        <b>Tu asesoría</b>
+        <p class="score"><strong>4,9</strong><span class="stars">★★★★★</span><span class="cnt">128 reseñas en Google</span></p>
+        <div class="review"><p><b>Lucía</b> <span class="cnt">· hace 3 días</span> <span class="stars">★★★★★</span></p><p>Me resolvieron la renta en dos días y me lo explicaron todo claro.</p></div>
+        <div class="reply"><p><b>Respuesta del negocio</b></p><p>Gracias, Lucía. Aquí nos tienes para la próxima.</p></div>
+      </div>
+    </figure>
   </div>
+  <p class="eg">Ejemplos ilustrativos de lo que hago para cada negocio.</p>
 </section>
 
 <section class="band" id="servicios" aria-labelledby="s-t">
@@ -261,76 +315,6 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
 
 <script>
 {
-  const G = 500;
-  const B = [
-    {x:-30, w:230, h:330, k:'h'},
-    {x:200, w:230, h:290, k:'s', n:'Panadería', a:'o'},
-    {x:430, w:330, h:380, k:'h2'},
-    {x:760, w:230, h:300, k:'s', n:'Clínica', a:'c'},
-    {x:990, w:240, h:280, k:'s', n:'Ferretería', a:'m'}
-  ];
-  const win = (x, y) =>
-    `<rect x="${x-5}" y="${y-5}" width="62" height="84" rx="6" fill="var(--co)"/>` +
-    `<rect x="${x}" y="${y}" width="52" height="74" rx="4" fill="var(--glass)"/>` +
-    `<rect x="${x+24}" y="${y}" width="4" height="74" fill="var(--co)"/>` +
-    `<rect x="${x-2}" y="${y+80}" width="56" height="12" rx="3" fill="var(--teja)"/>` +
-    [8,22,36,48].map((d,i) => `<circle cx="${x+d}" cy="${y+78}" r="${i%2?7:8}" fill="${i%2?'var(--mag)':'#e0303a'}"/>`).join('');
-  const tiles = (x, y, w) => {
-    let s = '';
-    for (let cx = x; cx <= x + w; cx += 16) s += `<circle cx="${cx}" cy="${y}" r="8" fill="var(--teja2)"/>`;
-    return s;
-  };
-  const facade = b => {
-    const y = G - b.h;
-    let s = `<rect x="${b.x}" y="${y}" width="${b.w}" height="${b.h}" fill="var(--cal)"/>` +
-      `<rect x="${b.x+b.w-16}" y="${y}" width="16" height="${b.h}" fill="var(--calsh)"/>` +
-      `<rect x="${b.x-8}" y="${y-16}" width="${b.w+16}" height="20" rx="3" fill="var(--teja)"/>` + tiles(b.x - 4, y + 4, b.w + 8) +
-      `<rect x="${b.x}" y="${G-34}" width="${b.w}" height="34" fill="var(--pl)"/>`;
-    if (b.k === 'h') { s += win(b.x+40, y+50) + win(b.x+130, y+50) + win(b.x+40, y+175) + win(b.x+130, y+175); }
-    if (b.k === 'h2') {
-      s += [0,1,2].map(i => win(b.x+40+i*100, y+50)).join('') + [0,1,2].map(i => win(b.x+40+i*100, y+180)).join('');
-      s += `<rect x="${b.x+20}" y="${y+262}" width="${b.w-50}" height="6" fill="var(--ink)" opacity=".75"/>` +
-        Array.from({length:16}, (_, i) => `<rect x="${b.x+24+i*17}" y="${y+232}" width="3" height="32" fill="var(--ink)" opacity=".6"/>`).join('');
-      s += `<rect x="${b.x+140}" y="${G-130}" width="56" height="96" rx="28" fill="var(--co)"/>`;
-    }
-    if (b.k === 's') {
-      if (b.h > 250) s += win(b.x+40, y+38) + win(b.x+b.w-110, y+38);
-      s += `<rect x="${b.x+24}" y="${G-140}" width="62" height="106" rx="4" fill="var(--co)"/>` +
-        `<rect x="${b.x+100}" y="${G-120}" width="${b.w-130}" height="76" rx="4" fill="var(--glass)"/>` +
-        `<path d="M${b.x+10} ${G-160}H${b.x+b.w-10}L${b.x+b.w+4} ${G-128}H${b.x-4}Z" fill="url(#aw-${b.a})"/>` +
-        Array.from({length:Math.floor((b.w+8)/22)}, (_, i) => `<circle cx="${b.x+7+i*22}" cy="${G-128}" r="11" fill="var(--aw-${b.a})"/>`).join('') +
-        `<rect x="${b.x+18}" y="${G-212}" width="${b.w-36}" height="44" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>` +
-        `<text x="${b.x+b.w/2}" y="${G-181}" text-anchor="middle" font-size="27" font-weight="800" fill="var(--ink)">${b.n}</text>`;
-    }
-    return s;
-  };
-  const awn = (id, c) => `<pattern id="aw-${id}" width="36" height="10" patternUnits="userSpaceOnUse"><rect width="36" height="10" fill="#fff"/><rect width="18" height="10" fill="${c}"/></pattern>`;
-  const scene = document.getElementById('scene');
-  scene.style.setProperty('--aw-o', 'var(--zoc)');
-  scene.style.setProperty('--aw-c', 'var(--co)');
-  scene.style.setProperty('--aw-m', 'var(--mag)');
-  scene.innerHTML =
-    `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>` +
-    awn('o', 'var(--zoc)') + awn('c', 'var(--co)') + awn('m', 'var(--mag)') +
-    `<clipPath id="scr"><rect x="450" y="212" width="144" height="272" rx="20"/></clipPath></defs>` +
-    `<rect width="1200" height="560" fill="url(#sky)"/>` +
-    `<circle cx="1050" cy="120" r="56" fill="var(--sun)"/>` +
-    `<g fill="var(--far)"><rect x="108" y="96" width="60" height="404"/><rect x="100" y="56" width="76" height="52"/><path d="M106 56L138 18L170 56Z"/><rect x="134" y="4" width="8" height="18"/></g>` +
-    `<rect x="122" y="66" width="14" height="30" rx="7" fill="var(--sky1)"/><rect x="142" y="66" width="14" height="30" rx="7" fill="var(--sky1)"/>` +
-    B.map(facade).join('') +
-    `<rect y="${G}" width="1200" height="60" fill="var(--sand)"/><rect y="${G}" width="1200" height="6" fill="var(--kerb)"/>` +
-    `<ellipse cx="522" cy="${G+8}" rx="100" ry="10" fill="#000" opacity=".18"/>` +
-    `<rect x="440" y="196" width="164" height="304" rx="30" fill="var(--dev)"/>` +
-    `<g clip-path="url(#scr)"><rect x="450" y="212" width="144" height="272" fill="var(--scr)"/>` +
-    `<rect x="450" y="212" width="144" height="40" fill="var(--co)"/><circle cx="470" cy="232" r="9" fill="#fff"/><rect x="486" y="227" width="60" height="10" rx="5" fill="#fff" opacity=".8"/>` +
-    `<rect x="460" y="262" width="124" height="74" rx="8" fill="var(--zoc)"/><ellipse cx="500" cy="306" rx="26" ry="14" fill="#b8641f"/><ellipse cx="546" cy="300" rx="22" ry="18" fill="#cf7d2a"/>` +
-    `<rect x="460" y="348" width="110" height="9" rx="4.5" fill="var(--line)"/><rect x="460" y="364" width="88" height="9" rx="4.5" fill="var(--line)"/><rect x="460" y="380" width="100" height="9" rx="4.5" fill="var(--line)"/>` +
-    `<rect x="460" y="404" width="124" height="42" rx="21" fill="var(--acc)"/><text x="522" y="433" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Reservar</text></g>` +
-    `<rect x="498" y="202" width="48" height="6" rx="3" fill="#333a50"/>` +
-    `<g class="bub b1"><rect x="612" y="166" width="262" height="58" rx="22" fill="var(--scr)" stroke="var(--ink)" stroke-width="2.5"/><path d="M628 222l-14 18 28-12z" fill="var(--scr)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><rect x="624" y="214" width="26" height="9" fill="var(--scr)"/><text x="634" y="203" font-size="22" font-weight="700" fill="var(--ink)">¿Abrís el domingo?</text></g>` +
-    `<g class="bub b2"><rect x="628" y="244" width="276" height="92" rx="22" fill="var(--acc)"/><path d="M880 334l14 18-30-14z" fill="var(--acc)"/><text x="650" y="282" font-size="22" font-weight="700" fill="#fff">Sí, de 8:00 a 14:00.</text><text x="650" y="314" font-size="22" font-weight="700" fill="#fff">¿Te guardo una barra?</text></g>` +
-    `<g><rect x="296" y="126" width="136" height="50" rx="25" fill="var(--scr)" stroke="var(--ink)" stroke-width="2.5"/><text x="364" y="160" text-anchor="middle" font-size="26" fill="var(--zoc)" letter-spacing="1">★★★★★</text></g>`;
-
   const MAIL = 'tuimpulsordenegocio@gmail.com';  // the public contact address; empty keeps the form a preview
   const f = document.getElementById('f'), ok = document.getElementById('ok');
   f.addEventListener('submit', e => {
