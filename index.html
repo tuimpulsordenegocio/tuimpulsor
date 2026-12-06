@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Impulsor</title>
+<meta name="description" content="Páginas web, asistentes de IA e Impulsor de negocios, con gestión de reseñas incluida, para negocios de toda España. Maqueta gratis de tu web.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a2fd0'/%3E%3Cpath d='M17 45l15-28 15 28z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but sober: a studio small businesses can trust with their name
+   IDEA the high street at blue hour: the shops have closed, the phone is still answering customers
+   PICTURE white shopfronts with lit windows under an ultramarine sky, a phone with a mini site and an assistant replying
+   COLOUR ultramarine fields edge to edge, pure white ground, blue-black ink, one vermilion accent; lamp yellow only inside the picture
+   TYPE Archivo expanded 800 for signs and titles + Figtree text
+   LAYOUT nav, white title across the top on the ultramarine field, scene full-bleed beneath; phone: title, scene, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070a1c);--ink:light-dark(#0b0e24,#eef0fb);--mut:light-dark(#4a4f6a,#b5b9d6);
+--sky1:light-dark(#1a2fd0,#1424b0);--sky2:light-dark(#3d55f2,#2a3cd8);--sun:#f4f6ff;
+--cal:light-dark(#ffffff,#dfe3f6);--calsh:light-dark(#cfd6f7,#aab2d8);--teja:light-dark(#0b1048,#070b34);--teja2:light-dark(#1b2380,#131a5e);
+--zoc:#f6b93b;--pl:light-dark(#c5cdf8,#5a64a8);--sand:light-dark(#101762,#0b1045);--kerb:light-dark(#3a4be0,#2a37b0);--far:light-dark(#2f45e6,#1f2fc4);
+--glass:#ffd36b;--co:light-dark(#1a2fd0,#93a2ff);--co-f:light-dark(#1a2fd0,#1424b0);--mag:light-dark(#d9300f,#ff7a5c);--acc:#d9300f;--foc:var(--co);
+--pan:light-dark(#f0f2fd,#0f1430);--line:light-dark(#d5daf5,#262d5c);--dev:#0a0d24;--scr:light-dark(#ffffff,#1b2046)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:Archivo,Figtree,sans-serif;font-stretch:118%;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,54px);font-weight:850;text-wrap:balance;max-width:16em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:820;text-wrap:balance}
+h3{font-size:22px;font-weight:780}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;font-size:16px;cursor:pointer}
+.btn.p{background:var(--acc);color:#fff}
+.btn.p:hover{background:color-mix(in srgb,var(--acc) 86%,#000)}
+.btn.s{border-color:currentColor}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--foc);outline-offset:3px}
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--sky1);color:#fff;--foc:#fff;border-bottom:1px solid color-mix(in srgb,#fff 18%,transparent)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px);max-width:1340px;margin-inline:auto}
+.brand{font-size:19px;font-weight:850;text-decoration:none;margin-right:auto}
+.brand small{display:block;font:500 13px/1.3 Figtree,sans-serif;letter-spacing:0;opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .btn{min-height:44px;padding:0 18px}
+/* hero */
+.hero{background:var(--sky1);color:#fff;--foc:#fff;padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.lead{font-size:18px;max-width:34em;margin-top:18px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-weight:600;font-size:16px}
+.facts li{display:flex;gap:10px;align-items:baseline}
+.facts li[hidden]{display:none}
+.facts li::before{content:"";flex:none;width:12px;height:12px;background:#fff;transform:rotate(45deg) translateY(-1px)}
+.fig{position:relative;height:clamp(340px,40vw,480px);margin-top:28px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scene text{font-family:Archivo,Figtree,sans-serif;font-stretch:115%}
+.bub{opacity:0;transform:translateY(12px);animation:pop .5s ease-out forwards}
+.bub.b1{animation-delay:.5s}.bub.b2{animation-delay:1.4s}
+@keyframes pop{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bub{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}}
+/* services */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.card svg{width:64px;height:64px}
+.card ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.price{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:700}
+.note{font-size:15px;color:var(--mut)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.sec-head p{color:var(--mut)}
+/* who */
+.who{background:var(--pan);border-block:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.chips li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:16px}
+/* steps */
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0;max-width:900px}
+.steps li{display:grid;grid-template-columns:max-content 40px minmax(0,1fr);column-gap:16px}
+.steps .when{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:800;font-size:20px;text-align:right;min-width:7.5em;padding-top:2px}
+.steps .rail{position:relative;display:flex;justify-content:center}
+.steps .rail::before{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--co)}
+.steps li:first-child .rail::before{top:14px}.steps li:last-child .rail::before{bottom:auto;height:14px}
+.steps .rail span{position:relative;margin-top:4px;width:24px;height:24px;background:var(--bg);border:6px solid var(--co);transform:rotate(45deg)}
+.steps .txt{padding-bottom:28px}
+.steps .txt p{color:var(--mut)}
+/* offer */
+.offer{background:var(--co-f);color:#fff;--foc:#fff}
+.offer .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 48px;align-items:center}
+.offer p{opacity:.92;margin-top:12px;max-width:36em}
+.offer .btn.p{justify-self:start}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 48px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;list-style-position:outside}
+details p{color:var(--mut);padding:0 0 16px}
+/* contact */
+.contact{background:var(--sky1);color:#fff;--foc:#fff}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 48px;align-items:start}
+form{background:var(--bg);color:var(--ink);--foc:var(--co);border-radius:18px;padding:24px;display:grid;gap:14px;border:1px solid var(--line)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px/1.4 Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;padding:12px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+#ok{font-weight:600;min-height:1.5em}
+#ok.err{color:var(--mag)}
+footer{background:#060819;color:#e6e9fb;padding:28px max(5vw,16px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:900px){.hero .in,.offer .in,.faq,.contact .in,.sec-head{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.card{flex-direction:row;flex-wrap:wrap}.card>div{flex:1 1 260px}}
+@media(max-width:600px){nav,.brand small{display:none}.row2{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:28px minmax(0,1fr)}.steps .when{grid-column:2;text-align:left;min-width:0;order:-1}.steps .rail{grid-row:1/span 2;grid-column:1}.steps .txt{grid-column:2}.card{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#inicio">Tu Impulsor<small>Webs, agentes de IA e Impulsor de negocios</small></a>
+    <nav aria-label="Secciones">
+      <a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajo</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn p" href="#contacto">Maqueta gratis</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="band hero" aria-labelledby="t">
+  <div class="in">
+    <div>
+      <h1 id="t">Webs, asistentes de IA e Impulsor de negocios para toda España</h1>
+      <p class="lead">Soy Alejandro Gutiérrez, desarrollador independiente en Dos Hermanas (Sevilla). Hago páginas web rápidas, asistentes que atienden a tus clientes a cualquier hora y, con el Impulsor de negocios, te ayudo a conseguir más clientes desde Google. Empieza con una maqueta gratis de tu web, sin compromiso.</p>
+      <div class="ctas"><a class="btn p" href="#contacto">Pide tu maqueta gratis</a><a class="btn s" href="#servicios">Ver servicios</a></div>
+    </div>
+    <ul class="facts">
+      <li>Trato directo con quien la construye</li>
+      <li>Presupuesto cerrado antes de empezar</li>
+      <li>Pensada para el móvil y para Google</li>
+    </ul>
+  </div>
+  <div class="fig" role="img" aria-label="Calle comercial al anochecer con una panadería, una clínica y una ferretería. En primer plano, un móvil con la web de la panadería y un asistente que responde a un cliente: ¿Abrís el domingo? Sí, de 8:00 a 14:00.">
+    <svg class="scene" id="scene" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  </div>
+</section>
+
+<section class="band" id="servicios" aria-labelledby="s-t">
+  <div class="in">
+    <div class="sec-head">
+      <h2 id="s-t">Tres formas de traerte más clientes</h2>
+      <p>Puedes contratar una sola o combinarlas. Te explico qué te conviene según tu negocio, sin tecnicismos.</p>
+    </div>
+    <div class="grid3">
+      <article class="card">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="10" width="56" height="44" rx="7" fill="var(--co)"/><rect x="9" y="20" width="46" height="29" rx="3" fill="var(--bg)"/><circle cx="11" cy="15" r="2" fill="#fff"/><circle cx="17" cy="15" r="2" fill="#fff"/><rect x="13" y="24" width="20" height="12" rx="2" fill="var(--zoc)"/><rect x="36" y="25" width="15" height="3" rx="1.5" fill="var(--line)"/><rect x="36" y="31" width="12" height="3" rx="1.5" fill="var(--line)"/><rect x="13" y="40" width="16" height="5" rx="2.5" fill="var(--mag)"/></svg>
+        <div><h3>Página web</h3>
+        <p>Rápida, clara y pensada para el móvil, para que te encuentren en Google y te llamen o reserven en un toque.</p></div>
+        <ul><li>Diseño a medida de tu negocio</li><li>Tus servicios, horarios y precios</li><li>Botón de llamar, WhatsApp o reservar</li><li>Dominio y correo propios</li></ul>
+        <p class="price">Presupuesto cerrado según proyecto</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 12h34a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H20l-9 8v-8H6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" transform="translate(2 0)" fill="var(--pan)" stroke="var(--ink)" stroke-width="2.5"/><path d="M28 26h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-3v7l-8-7H28a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z" fill="var(--co)"/><circle cx="33" cy="38" r="2.5" fill="#fff"/><circle cx="40" cy="38" r="2.5" fill="#fff"/><circle cx="47" cy="38" r="2.5" fill="#fff"/></svg>
+        <div><h3>Asistente de IA</h3>
+        <p>Responde a tus clientes en tu web o por WhatsApp, también de noche y en festivos: horarios, precios, citas y preguntas de siempre.</p></div>
+        <ul><li>Con la información de tu negocio</li><li>Toma reservas y pide citas</li><li>Te pasa a ti lo que no sabe</li><li>Revisas sus respuestas antes de activarlo</li></ul>
+        <p class="price">Presupuesto cerrado según proyecto</p>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="8" width="56" height="48" rx="10" fill="var(--pan)" stroke="var(--ink)" stroke-width="2.5"/><path d="M32 16l4.1 8.3 9.2 1.3-6.6 6.5 1.6 9.1L32 36.9l-8.3 4.3 1.6-9.1-6.6-6.5 9.2-1.3z" fill="var(--zoc)"/><rect x="14" y="45" width="36" height="4" rx="2" fill="var(--mag)"/></svg>
+        <div><h3>Impulsor de negocios</h3>
+        <p>Un plan mensual para que en Google te elijan a ti y no al de al lado. La gestión de tus reseñas va incluida.</p></div>
+        <ul><li>Reseñas incluidas</li><li>Respuesta a cada reseña, buena o mala</li><li>Aviso rápido si llega una negativa</li></ul>
+        <p class="price">Plan mensual adaptado a tu negocio</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band who" aria-labelledby="w-t">
+  <div class="in">
+    <h2 id="w-t">Para negocios de barrio que quieren más clientes</h2>
+    <ul class="chips"><li>Clínicas y dentistas</li><li>Asesorías y gestorías</li><li>Panaderías y pastelerías</li><li>Ferreterías</li><li>Tiendas de ropa</li><li>Talleres</li><li>Peluquerías y estética</li><li>Bares y restaurantes</li></ul>
+    <p class="note" style="margin-top:18px">Trabajo en toda España: en persona por la zona de Sevilla y por teléfono o videollamada en el resto.</p>
+  </div>
+</section>
+
+<section class="band" id="proceso" aria-labelledby="p-t">
+  <div class="in">
+    <h2 id="p-t">Cómo trabajo</h2>
+    <ol class="steps">
+      <li><span class="when">Hablamos</span><span class="rail"><span></span></span><div class="txt"><h3>15 minutos para conocer tu negocio</h3><p>Por teléfono, videollamada o en tu local. Me cuentas qué te piden tus clientes y qué te quita más tiempo.</p></div></li>
+      <li><span class="when">Maqueta</span><span class="rail"><span></span></span><div class="txt"><h3>Ves cómo quedaría, gratis</h3><p>Te preparo una maqueta de tu web con tus colores y tus servicios. Si no te convence, no pagas nada.</p></div></li>
+      <li><span class="when">Construcción</span><span class="rail"><span></span></span><div class="txt"><h3>Presupuesto cerrado y manos a la obra</h3><p>Sabes el precio y la fecha antes de empezar. Revisas cada paso y cambiamos lo que haga falta.</p></div></li>
+      <li><span class="when">Publicación</span><span class="rail"><span></span></span><div class="txt"><h3>Tu web en marcha con tu dominio</h3><p>La publicamos, la damos de alta en Google y te enseño a cambiar horarios o precios tú mismo.</p></div></li>
+      <li><span class="when">Después</span><span class="rail"><span></span></span><div class="txt"><h3>Sigo a tu lado</h3><p>Asistente de IA, Impulsor de negocios o cambios cuando los necesites. Hablas siempre con la misma persona.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band offer" aria-labelledby="o-t">
+  <div class="in">
+    <div>
+      <h2 id="o-t">Una maqueta gratis de cómo quedaría tu web</h2>
+      <p>Dime cómo se llama tu negocio y te preparo una propuesta visual con tu información real. Sin compromiso y sin letra pequeña: si te gusta, hablamos de presupuesto; si no, te la quedas igual.</p>
+    </div>
+    <a class="btn p" href="#contacto">Quiero mi maqueta</a>
+  </div>
+</section>
+
+<section class="band" id="preguntas" aria-labelledby="f-t">
+  <div class="in faq">
+    <h2 id="f-t">Preguntas frecuentes</h2>
+    <div>
+      <details open><summary>¿Cuánto cuesta una web?</summary><p>Depende de lo que necesites: no es lo mismo una web de una página que una con reservas o tienda. Te doy un presupuesto cerrado antes de empezar, sin sorpresas.</p></details>
+      <details><summary>¿Cuánto se tarda?</summary><p>La maqueta, unos pocos días. La web terminada depende del proyecto; te digo la fecha de entrega junto con el presupuesto.</p></details>
+      <details><summary>¿Necesito saber de tecnología?</summary><p>No. Yo me encargo de todo: dominio, textos, publicación y alta en Google. Te enseño lo justo para que cambies horarios o precios si quieres.</p></details>
+      <details><summary>¿El asistente de IA puede equivocarse?</summary><p>Lo configuramos solo con la información de tu negocio y revisas sus respuestas antes de activarlo. Cuando no sabe algo, te pasa la conversación a ti.</p></details>
+      <details><summary>¿Qué incluye el Impulsor de negocios?</summary><p>Es un plan mensual que adaptamos a cada negocio. Incluye la gestión de tus reseñas de Google: cómo pedir la reseña a tus clientes, respuesta a todas las reseñas y aviso cuando llega una negativa.</p></details>
+      <details><summary>Ya tengo web, ¿me puedes ayudar?</summary><p>Sí. Puedo mejorarla, hacerla más rápida en el móvil o añadirle un asistente que atienda a tus clientes.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto" aria-labelledby="c-t">
+  <div class="in">
+    <div>
+      <h2 id="c-t">Pide tu maqueta gratis</h2>
+      <p class="lead">Cuéntame un poco de tu negocio y te contesto en menos de un día laborable.</p>
+      <ul class="facts" style="margin-top:22px">
+        <li>Dos Hermanas (Sevilla)</li>
+        <li>Trabajo en toda España</li>
+        <li>Lunes a domingo</li>
+        <li hidden><a id="mail" href="#contacto"></a></li>
+      </ul>
+    </div>
+    <form id="f" novalidate>
+      <div class="row2">
+        <label for="nom">Tu nombre<input id="nom" name="nom" autocomplete="name" required></label>
+        <label for="neg">Tu negocio<input id="neg" name="neg" autocomplete="organization" required></label>
+      </div>
+      <div class="row2">
+        <label for="cto">Teléfono o email<input id="cto" name="cto" autocomplete="email" required></label>
+        <label for="srv">Me interesa<select id="srv" name="srv"><option>Maqueta gratis de mi web</option><option>Página web</option><option>Asistente de IA</option><option>Impulsor de negocios</option><option>Aún no lo sé</option></select></label>
+      </div>
+      <label for="msg">Mensaje (opcional)<textarea id="msg" name="msg" placeholder="Por ejemplo: tengo una clínica en Málaga y quiero que los pacientes pidan cita desde la web."></textarea></label>
+      <button class="btn p" type="submit">Enviar</button>
+      <p id="ok" role="status" aria-live="polite"></p>
+      <p class="note" id="nota">Vista previa: el formulario se conectará a mi correo cuando la web esté publicada.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <span><strong>Tu Impulsor</strong> · Alejandro Gutiérrez · Desarrollo de páginas web, agentes de IA e Impulsor de negocios</span>
+    <span>Dos Hermanas (Sevilla) · © 2026</span>
+  </div>
+</footer>
+
+<script>
+{
+  const G = 500;
+  const B = [
+    {x:-30, w:230, h:330, k:'h'},
+    {x:200, w:230, h:290, k:'s', n:'Panadería', a:'o'},
+    {x:430, w:330, h:380, k:'h2'},
+    {x:760, w:230, h:300, k:'s', n:'Clínica', a:'c'},
+    {x:990, w:240, h:280, k:'s', n:'Ferretería', a:'m'}
+  ];
+  const win = (x, y) =>
+    `<rect x="${x-5}" y="${y-5}" width="62" height="84" rx="6" fill="var(--co)"/>` +
+    `<rect x="${x}" y="${y}" width="52" height="74" rx="4" fill="var(--glass)"/>` +
+    `<rect x="${x+24}" y="${y}" width="4" height="74" fill="var(--co)"/>` +
+    `<rect x="${x-2}" y="${y+80}" width="56" height="12" rx="3" fill="var(--teja)"/>` +
+    [8,22,36,48].map((d,i) => `<circle cx="${x+d}" cy="${y+78}" r="${i%2?7:8}" fill="${i%2?'var(--mag)':'#e0303a'}"/>`).join('');
+  const tiles = (x, y, w) => {
+    let s = '';
+    for (let cx = x; cx <= x + w; cx += 16) s += `<circle cx="${cx}" cy="${y}" r="8" fill="var(--teja2)"/>`;
+    return s;
+  };
+  const facade = b => {
+    const y = G - b.h;
+    let s = `<rect x="${b.x}" y="${y}" width="${b.w}" height="${b.h}" fill="var(--cal)"/>` +
+      `<rect x="${b.x+b.w-16}" y="${y}" width="16" height="${b.h}" fill="var(--calsh)"/>` +
+      `<rect x="${b.x-8}" y="${y-16}" width="${b.w+16}" height="20" rx="3" fill="var(--teja)"/>` + tiles(b.x - 4, y + 4, b.w + 8) +
+      `<rect x="${b.x}" y="${G-34}" width="${b.w}" height="34" fill="var(--pl)"/>`;
+    if (b.k === 'h') { s += win(b.x+40, y+50) + win(b.x+130, y+50) + win(b.x+40, y+175) + win(b.x+130, y+175); }
+    if (b.k === 'h2') {
+      s += [0,1,2].map(i => win(b.x+40+i*100, y+50)).join('') + [0,1,2].map(i => win(b.x+40+i*100, y+180)).join('');
+      s += `<rect x="${b.x+20}" y="${y+262}" width="${b.w-50}" height="6" fill="var(--ink)" opacity=".75"/>` +
+        Array.from({length:16}, (_, i) => `<rect x="${b.x+24+i*17}" y="${y+232}" width="3" height="32" fill="var(--ink)" opacity=".6"/>`).join('');
+      s += `<rect x="${b.x+140}" y="${G-130}" width="56" height="96" rx="28" fill="var(--co)"/>`;
+    }
+    if (b.k === 's') {
+      if (b.h > 250) s += win(b.x+40, y+38) + win(b.x+b.w-110, y+38);
+      s += `<rect x="${b.x+24}" y="${G-140}" width="62" height="106" rx="4" fill="var(--co)"/>` +
+        `<rect x="${b.x+100}" y="${G-120}" width="${b.w-130}" height="76" rx="4" fill="var(--glass)"/>` +
+        `<path d="M${b.x+10} ${G-160}H${b.x+b.w-10}L${b.x+b.w+4} ${G-128}H${b.x-4}Z" fill="url(#aw-${b.a})"/>` +
+        Array.from({length:Math.floor((b.w+8)/22)}, (_, i) => `<circle cx="${b.x+7+i*22}" cy="${G-128}" r="11" fill="var(--aw-${b.a})"/>`).join('') +
+        `<rect x="${b.x+18}" y="${G-212}" width="${b.w-36}" height="44" rx="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>` +
+        `<text x="${b.x+b.w/2}" y="${G-181}" text-anchor="middle" font-size="27" font-weight="800" fill="var(--ink)">${b.n}</text>`;
+    }
+    return s;
+  };
+  const awn = (id, c) => `<pattern id="aw-${id}" width="36" height="10" patternUnits="userSpaceOnUse"><rect width="36" height="10" fill="#fff"/><rect width="18" height="10" fill="${c}"/></pattern>`;
+  const scene = document.getElementById('scene');
+  scene.style.setProperty('--aw-o', 'var(--zoc)');
+  scene.style.setProperty('--aw-c', 'var(--co)');
+  scene.style.setProperty('--aw-m', 'var(--mag)');
+  scene.innerHTML =
+    `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>` +
+    awn('o', 'var(--zoc)') + awn('c', 'var(--co)') + awn('m', 'var(--mag)') +
+    `<clipPath id="scr"><rect x="450" y="212" width="144" height="272" rx="20"/></clipPath></defs>` +
+    `<rect width="1200" height="560" fill="url(#sky)"/>` +
+    `<circle cx="1050" cy="120" r="56" fill="var(--sun)"/>` +
+    `<g fill="var(--far)"><rect x="108" y="96" width="60" height="404"/><rect x="100" y="56" width="76" height="52"/><path d="M106 56L138 18L170 56Z"/><rect x="134" y="4" width="8" height="18"/></g>` +
+    `<rect x="122" y="66" width="14" height="30" rx="7" fill="var(--sky1)"/><rect x="142" y="66" width="14" height="30" rx="7" fill="var(--sky1)"/>` +
+    B.map(facade).join('') +
+    `<rect y="${G}" width="1200" height="60" fill="var(--sand)"/><rect y="${G}" width="1200" height="6" fill="var(--kerb)"/>` +
+    `<ellipse cx="522" cy="${G+8}" rx="100" ry="10" fill="#000" opacity=".18"/>` +
+    `<rect x="440" y="196" width="164" height="304" rx="30" fill="var(--dev)"/>` +
+    `<g clip-path="url(#scr)"><rect x="450" y="212" width="144" height="272" fill="var(--scr)"/>` +
+    `<rect x="450" y="212" width="144" height="40" fill="var(--co)"/><circle cx="470" cy="232" r="9" fill="#fff"/><rect x="486" y="227" width="60" height="10" rx="5" fill="#fff" opacity=".8"/>` +
+    `<rect x="460" y="262" width="124" height="74" rx="8" fill="var(--zoc)"/><ellipse cx="500" cy="306" rx="26" ry="14" fill="#b8641f"/><ellipse cx="546" cy="300" rx="22" ry="18" fill="#cf7d2a"/>` +
+    `<rect x="460" y="348" width="110" height="9" rx="4.5" fill="var(--line)"/><rect x="460" y="364" width="88" height="9" rx="4.5" fill="var(--line)"/><rect x="460" y="380" width="100" height="9" rx="4.5" fill="var(--line)"/>` +
+    `<rect x="460" y="404" width="124" height="42" rx="21" fill="var(--acc)"/><text x="522" y="433" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Reservar</text></g>` +
+    `<rect x="498" y="202" width="48" height="6" rx="3" fill="#333a50"/>` +
+    `<g class="bub b1"><rect x="612" y="166" width="262" height="58" rx="22" fill="var(--scr)" stroke="var(--ink)" stroke-width="2.5"/><path d="M628 222l-14 18 28-12z" fill="var(--scr)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><rect x="624" y="214" width="26" height="9" fill="var(--scr)"/><text x="634" y="203" font-size="22" font-weight="700" fill="var(--ink)">¿Abrís el domingo?</text></g>` +
+    `<g class="bub b2"><rect x="628" y="244" width="276" height="92" rx="22" fill="var(--acc)"/><path d="M880 334l14 18-30-14z" fill="var(--acc)"/><text x="650" y="282" font-size="22" font-weight="700" fill="#fff">Sí, de 8:00 a 14:00.</text><text x="650" y="314" font-size="22" font-weight="700" fill="#fff">¿Te guardo una barra?</text></g>` +
+    `<g><rect x="296" y="126" width="136" height="50" rx="25" fill="var(--scr)" stroke="var(--ink)" stroke-width="2.5"/><text x="364" y="160" text-anchor="middle" font-size="26" fill="var(--zoc)" letter-spacing="1">★★★★★</text></g>`;
+
+  const MAIL = 'tuimpulsordenegocio@gmail.com';  // the public contact address; empty keeps the form a preview
+  const f = document.getElementById('f'), ok = document.getElementById('ok');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const miss = ['nom', 'neg', 'cto'].filter(id => !document.getElementById(id).value.trim());
+    if (miss.length) {
+      ok.className = 'err';
+      ok.textContent = 'Falta rellenar: ' + miss.map(id => document.querySelector(`label[for="${id}"]`).firstChild.textContent.trim().toLowerCase()).join(', ') + '.';
+      document.getElementById(miss[0]).focus();
+      return;
+    }
+    ok.className = '';
+    const v = id => document.getElementById(id).value.trim();
+    if (!MAIL) { ok.textContent = 'Gracias, ' + v('nom') + '. En esta vista previa el formulario aún no envía nada.'; return; }
+    // No server: the visitor's own mail app sends it, so nothing they type goes anywhere else.
+    const body = `Nombre: ${v('nom')}\nNegocio: ${v('neg')}\nContacto: ${v('cto')}\nMe interesa: ${v('srv')}\n\n${v('msg')}`;
+    location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Maqueta gratis: ' + v('neg'))}&body=${encodeURIComponent(body)}`;
+    ok.textContent = `Se ha abierto tu correo con el mensaje ya escrito: solo falta pulsar Enviar. Si no se abre, escríbeme a ${MAIL}.`;
+  });
+  if (MAIL) {
+    document.getElementById('nota').textContent = 'Al enviar se abre tu aplicación de correo con el mensaje ya escrito.';
+    const a = document.getElementById('mail');
+    a.textContent = MAIL; a.href = 'mailto:' + MAIL; a.parentNode.hidden = false;
+  }
+}
+</script>
+</body>
+</html>
