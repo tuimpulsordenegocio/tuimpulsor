@@ -98,6 +98,17 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .note{font-size:15px;color:var(--mut)}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
 .sec-head p{color:var(--mut)}
+/* prices */
+.pcard{background:var(--bg);border:2px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--co-f);padding:24px 24px 18px;display:flex;flex-direction:column}
+.pcard h3{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.pcard h3::before{content:"";flex:none;width:12px;height:12px;background:var(--acc);transform:rotate(45deg)}
+.plan{border-top:1px solid var(--line);padding:14px 0 12px;display:grid;gap:2px}
+.plan b{font-size:18px;line-height:1.3}
+.plan>span{color:var(--mut);font-size:15px}
+.plan dl{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:15px}
+.plan dt{color:var(--mut)}
+.plan dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.free{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-weight:700;font-size:15px;color:var(--co)}
 /* who */
 .who{background:var(--pan);border-block:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
@@ -143,7 +154,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
   <div class="nav">
     <a class="brand" href="#inicio">Tu Impulsor<small>Webs, agentes de IA e Impulsor de negocios</small></a>
     <nav aria-label="Secciones">
-      <a href="#servicios">Servicios</a><a href="#proceso">Cómo trabajo</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+      <a href="#servicios">Servicios</a><a href="#precios">Precios</a><a href="#proceso">Cómo trabajo</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
     </nav>
     <a class="btn p" href="#contacto">Prueba gratis</a>
   </div>
@@ -154,7 +165,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
   <div class="in">
     <h1 id="t">Webs, asistentes de IA e Impulsor de negocios para toda España</h1>
     <div>
-      <p class="lead">Soy Alejandro, desarrollador independiente. Hago páginas web rápidas, asistentes que atienden a tus clientes a cualquier hora y, con el Impulsor de negocios, te ayudo a conseguir más clientes desde Google. Empieza con una maqueta gratis de tu web, una prueba del asistente con la información de tu negocio o un análisis de tus reseñas de Google, sin compromiso.</p>
+      <p class="lead">Soy Alejandro, desarrollador independiente. Hago páginas web rápidas, asistentes que atienden a tus clientes a cualquier hora y, con el Impulsor de negocios, te ayudo a conseguir más clientes desde Google. Empieza con una maqueta gratis de tu web o un análisis gratis de tus reseñas de Google, sin compromiso.</p>
       <div class="ctas"><a class="btn p" href="#contacto">Solicita tu prueba gratis</a><a class="btn s" href="#servicios">Ver servicios</a></div>
     </div>
     <ul class="facts">
@@ -210,21 +221,52 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
         <div><h3>Página web</h3>
         <p>Rápida, clara y pensada para el móvil, para que te encuentren en Google y te llamen o reserven en un toque.</p></div>
         <ul><li>Diseño a medida de tu negocio</li><li>Tus servicios, horarios y precios</li><li>Botón de llamar, WhatsApp o reservar</li><li>Dominio y correo propios</li></ul>
-        <p class="price">Presupuesto cerrado según proyecto</p>
+        <p class="price">Desde 190 € y 19 €/mes</p>
       </article>
       <article class="card">
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 12h34a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H20l-9 8v-8H6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" transform="translate(2 0)" fill="var(--pan)" stroke="var(--ink)" stroke-width="2.5"/><path d="M28 26h24a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-3v7l-8-7H28a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z" fill="var(--co)"/><circle cx="33" cy="38" r="2.5" fill="#fff"/><circle cx="40" cy="38" r="2.5" fill="#fff"/><circle cx="47" cy="38" r="2.5" fill="#fff"/></svg>
         <div><h3>Asistente de IA</h3>
         <p>Responde a tus clientes en tu web o por WhatsApp, también de noche y en festivos: horarios, precios, citas y preguntas de siempre.</p></div>
         <ul><li>Con la información de tu negocio</li><li>Toma reservas y pide citas</li><li>Te pasa a ti lo que no sabe</li><li>Revisas sus respuestas antes de activarlo</li></ul>
-        <p class="price">Presupuesto cerrado según proyecto</p>
+        <p class="price">Desde 129 € y 45 €/mes</p>
       </article>
       <article class="card">
         <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="8" width="56" height="48" rx="10" fill="var(--pan)" stroke="var(--ink)" stroke-width="2.5"/><path d="M32 16l4.1 8.3 9.2 1.3-6.6 6.5 1.6 9.1L32 36.9l-8.3 4.3 1.6-9.1-6.6-6.5 9.2-1.3z" fill="var(--zoc)"/><rect x="14" y="45" width="36" height="4" rx="2" fill="var(--mag)"/></svg>
         <div><h3>Impulsor de negocios</h3>
         <p>Un plan mensual para que en Google te elijan a ti y no al de al lado. La gestión de tus reseñas va incluida.</p></div>
         <ul><li>Reseñas incluidas</li><li>Respuesta a cada reseña, buena o mala</li><li>Aviso rápido si llega una negativa</li></ul>
-        <p class="price">Plan mensual adaptado a tu negocio</p>
+        <p class="price">Desde 69 €/mes</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="precios" aria-labelledby="pr-t">
+  <div class="in">
+    <div class="sec-head">
+      <h2 id="pr-t">Precios</h2>
+      <p>Precios sin IVA. Donde hay un rango, el precio depende de la personalización o la complejidad de cada producto.</p>
+    </div>
+    <div class="grid3">
+      <article class="pcard">
+        <h3>Página web</h3>
+        <div class="plan"><b>Web de una página</b><span>Una sola página con lo esencial de tu negocio</span><dl><dt>Pago inicial</dt><dd>190 € a 490 €</dd><dt>Cuota mensual</dt><dd>19 €/mes a 29 €/mes</dd></dl></div>
+        <div class="plan"><b>Web completa</b><span>Varias secciones, formulario y mapa</span><dl><dt>Pago inicial</dt><dd>790 € a 1.490 €</dd><dt>Cuota mensual</dt><dd>39 €/mes a 129 €/mes</dd></dl></div>
+        <div class="plan"><b>Web con citas o reservas</b><span>Web completa con citas, reservas o catálogo</span><dl><dt>Pago inicial</dt><dd>desde 1.190 €</dd><dt>Cuota mensual</dt><dd>19,99 €/mes</dd></dl></div>
+        <p class="free">Prueba gratis: una maqueta de tu web</p>
+      </article>
+      <article class="pcard">
+        <h3>Asistente de IA</h3>
+        <div class="plan"><b>Asistente en la web</b><span>Responde a tus clientes desde tu web a cualquier hora</span><dl><dt>Pago inicial</dt><dd>129 €</dd><dt>Cuota mensual</dt><dd>45 €/mes</dd></dl></div>
+        <div class="plan"><b>Asistente con WhatsApp y citas o reservas</b><span>Lo mismo por WhatsApp, y además da citas o reservas</span><dl><dt>Pago inicial</dt><dd>149 € a 499 €</dd><dt>Cuota mensual</dt><dd>49 €/mes a 150 €/mes</dd></dl></div>
+      </article>
+      <article class="pcard">
+        <h3>Impulsor de negocios</h3>
+        <div class="plan"><b>Solo reseñas</b><span>Gestión de tus reseñas de Google</span><dl><dt>Pago inicial</dt><dd>69 €</dd><dt>Cuota mensual</dt><dd>69 €/mes</dd></dl></div>
+        <div class="plan"><b>Esencial</b><span>Tu ficha de Google y tus reseñas</span><dl><dt>Pago inicial</dt><dd>129 €</dd><dt>Cuota mensual</dt><dd>129 €/mes</dd></dl></div>
+        <div class="plan"><b>Completo</b><span>Esencial más publicaciones, fotos e informe mensual</span><dl><dt>Pago inicial</dt><dd>179 €</dd><dt>Cuota mensual</dt><dd>179 €/mes</dd></dl></div>
+        <p class="note" style="padding-bottom:12px">Se paga desde el primer mes: el pago inicial es la primera mensualidad.</p>
+        <p class="free">Prueba gratis: un análisis de tus reseñas de Google</p>
       </article>
     </div>
   </div>
@@ -243,7 +285,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
     <h2 id="p-t">Cómo trabajo</h2>
     <ol class="steps">
       <li><span class="when">Hablamos</span><span class="rail"><span></span></span><div class="txt"><h3>15 minutos para conocer tu negocio</h3><p>Por teléfono, videollamada o en tu local. Me cuentas qué te piden tus clientes y qué te quita más tiempo.</p></div></li>
-      <li><span class="when">Prueba</span><span class="rail"><span></span></span><div class="txt"><h3>Lo ves antes de pagar nada</h3><p>Te preparo gratis una maqueta de tu web, una prueba del asistente con la información de tu negocio o un análisis de tus reseñas de Google. Si no te convence, no pagas nada.</p></div></li>
+      <li><span class="when">Prueba</span><span class="rail"><span></span></span><div class="txt"><h3>Lo ves antes de pagar nada</h3><p>Te preparo gratis una maqueta de tu web o un análisis de tus reseñas de Google. Si no te convence, no pagas nada.</p></div></li>
       <li><span class="when">Construcción</span><span class="rail"><span></span></span><div class="txt"><h3>Presupuesto cerrado y manos a la obra</h3><p>Sabes el precio y la fecha antes de empezar. Revisas cada paso y cambiamos lo que haga falta.</p></div></li>
       <li><span class="when">En marcha</span><span class="rail"><span></span></span><div class="txt"><h3>Todo funcionando en tu negocio</h3><p>Publicamos tu web con tu dominio, activamos el asistente o arrancamos tu plan de reseñas, y te enseño a manejarlo tú mismo.</p></div></li>
       <li><span class="when">Después</span><span class="rail"><span></span></span><div class="txt"><h3>Sigo a tu lado</h3><p>Realiza cambios cuando los necesites. Hablas siempre con la misma persona.</p></div></li>
@@ -255,7 +297,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
   <div class="in">
     <div>
       <h2 id="o-t">Una prueba gratis antes de decidir</h2>
-      <p>Elige lo que te interese y te lo preparo con la información real de tu negocio: una maqueta de tu web, una prueba del asistente de IA o un análisis de tus reseñas de Google. Sin compromiso y sin letra pequeña: si te gusta, hablamos de presupuesto; si no, te lo quedas igual.</p>
+      <p>Elige lo que te interese y te lo preparo con la información real de tu negocio: una maqueta de tu web o un análisis de tus reseñas de Google. Sin compromiso y sin letra pequeña: si te gusta, hablamos de presupuesto; si no, te lo quedas igual. La prueba gratis no incluye el asistente de IA.</p>
     </div>
     <a class="btn p" href="#contacto">Solicita tu prueba gratis</a>
   </div>
@@ -265,7 +307,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
   <div class="in faq">
     <h2 id="f-t">Preguntas frecuentes</h2>
     <div>
-      <details open><summary>¿Cuánto cuesta una web?</summary><p>Depende de lo que necesites: no es lo mismo una web de una página que una con reservas o tienda. Te doy un presupuesto cerrado antes de empezar, sin sorpresas.</p></details>
+      <details open><summary>¿Cuánto cuesta una web?</summary><p>Desde 190 € una web de una página, más una cuota mensual. Depende de lo que necesites: tienes todos los precios en <a href="#precios">Precios</a>, y te doy un presupuesto cerrado antes de empezar, sin sorpresas.</p></details>
       <details><summary>¿Cuánto se tarda?</summary><p>La prueba gratis, unos pocos días. El trabajo terminado depende del proyecto; te digo la fecha de entrega junto con el presupuesto.</p></details>
       <details><summary>¿Necesito saber de tecnología?</summary><p>No. Yo me encargo de todo: dominio, textos, publicación y alta en Google. Te enseño lo justo para que cambies horarios o precios si quieres.</p></details>
       <details><summary>¿El asistente de IA puede equivocarse?</summary><p>Lo configuramos solo con la información de tu negocio y revisas sus respuestas antes de activarlo. Cuando no sabe algo, te pasa la conversación a ti.</p></details>
@@ -289,10 +331,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
         <label for="nom">Tu nombre<input id="nom" name="nom" autocomplete="name" required></label>
         <label for="neg">Tu negocio<input id="neg" name="neg" autocomplete="organization" required></label>
       </div>
-      <div class="row2">
         <label for="cto">Teléfono o email<input id="cto" name="cto" autocomplete="email" required></label>
-        <label for="srv">Prueba gratis de<select id="srv" name="srv"><option>Página web</option><option>Asistente de IA</option><option>Impulsor de negocios</option><option>Aún no lo sé</option></select></label>
-      </div>
+        <label for="srv">Me interesa<select id="srv" name="srv"><option>Prueba gratis de mi web</option><option>Prueba gratis del Impulsor de negocios</option><option>Asistente de IA</option><option>Aún no lo sé</option></select></label>
       <label for="msg">Mensaje (opcional)<textarea id="msg" name="msg" placeholder="Por ejemplo: tengo una clínica en Málaga y quiero que los pacientes pidan cita desde la web."></textarea></label>
       <button class="btn p" type="submit">Enviar</button>
       <p id="ok" role="status" aria-live="polite"></p>
@@ -327,8 +367,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
     const v = id => document.getElementById(id).value.trim();
     if (!MAIL) { ok.textContent = 'Gracias, ' + v('nom') + '. En esta vista previa el formulario aún no envía nada.'; return; }
     // No server: the visitor's own mail app sends it, so nothing they type goes anywhere else.
-    const body = `Nombre: ${v('nom')}\nNegocio: ${v('neg')}\nContacto: ${v('cto')}\nPrueba gratis de: ${v('srv')}\n\n${v('msg')}`;
-    location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Prueba gratis: ' + v('neg'))}&body=${encodeURIComponent(body)}`;
+    const body = `Nombre: ${v('nom')}\nNegocio: ${v('neg')}\nContacto: ${v('cto')}\nMe interesa: ${v('srv')}\n\n${v('msg')}`;
+    location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Solicitud: ' + v('neg'))}&body=${encodeURIComponent(body)}`;
     ok.textContent = `Se ha abierto tu correo con el mensaje ya escrito: solo falta pulsar Enviar. Si no se abre, escríbeme a ${MAIL}.`;
   });
   if (MAIL) {
