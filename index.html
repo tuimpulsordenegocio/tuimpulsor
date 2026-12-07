@@ -109,6 +109,17 @@ nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .plan dt{color:var(--mut)}
 .plan dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .free{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-weight:700;font-size:15px;color:var(--co)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px}
+.pk dl{margin:0;border-top:1px solid var(--line);padding:14px 0 4px}
+.pk dt{color:var(--mut);font-size:15px}
+.pk dd{margin:0 0 10px;font-family:Archivo,Figtree,sans-serif;font-stretch:115%;font-weight:800;font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.pk ul{margin:0;border-top:1px solid var(--line);padding:14px 0 6px 20px;display:grid;gap:6px;font-size:16px}
+.pk.top{background:var(--co-f);color:#fff;box-shadow:8px 8px 0 var(--acc)}
+.pk.top dt{color:#fff;opacity:.85}
+.pk.top dl,.pk.top ul{border-color:color-mix(in srgb,#fff 30%,transparent)}
+.pk.top h3::before{background:var(--zoc)}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}}
 /* who */
 .who{background:var(--pan);border-block:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
@@ -267,6 +278,32 @@ footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betwee
         <div class="plan"><b>Completo</b><span>Esencial más publicaciones, fotos e informe mensual</span><dl><dt>Pago inicial</dt><dd>179 €</dd><dt>Cuota mensual</dt><dd>179 €/mes</dd></dl></div>
         <p class="note" style="padding-bottom:12px">Se paga desde el primer mes: el pago inicial es la primera mensualidad.</p>
         <p class="free">Prueba gratis: un análisis de tus reseñas de Google</p>
+      </article>
+    </div>
+    <div class="sec-head" id="planes" style="margin-top:64px">
+      <h2>Planes</h2>
+      <p>Web, asistente e Impulsor de negocios juntos, con un solo pago inicial y una sola cuota. Precios sin IVA.</p>
+    </div>
+    <div class="grid4">
+      <article class="pcard pk">
+        <h3>Básico</h3>
+        <dl><dt>Pago inicial</dt><dd>desde 370 €</dd><dt>Cuota mensual</dt><dd>120 €/mes</dd></dl>
+        <ul><li>Web de una página</li><li>Asistente en la web</li><li>Gestión de tus reseñas de Google</li></ul>
+      </article>
+      <article class="pcard pk">
+        <h3>Premium</h3>
+        <dl><dt>Pago inicial</dt><dd>desde 640 €</dd><dt>Cuota mensual</dt><dd>210 €/mes</dd></dl>
+        <ul><li>Web completa</li><li>Asistente con WhatsApp y citas o reservas</li><li>Impulsor de negocios Esencial</li></ul>
+      </article>
+      <article class="pcard pk">
+        <h3>Luxury</h3>
+        <dl><dt>Pago inicial</dt><dd>desde 1.449 €</dd><dt>Cuota mensual</dt><dd>249 €/mes</dd></dl>
+        <ul><li>Web con citas o reservas</li><li>Los dos asistentes: en la web y por WhatsApp</li><li>Impulsor de negocios Completo</li></ul>
+      </article>
+      <article class="pcard pk top">
+        <h3>Luxury Pro</h3>
+        <dl><dt>Pago inicial</dt><dd>2.499 €</dd><dt>Cuota mensual</dt><dd>449 €/mes</dd></dl>
+        <ul><li>Todos los productos, en su mejor versión</li><li>Contrastado y mejorado con Claude</li><li>La mejor asistencia</li></ul>
       </article>
     </div>
   </div>
